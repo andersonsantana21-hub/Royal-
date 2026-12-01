@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modo Offline – Royal Car Manaus</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #080808;
+        color: #ffffff;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 24px;
+      }
+      .card {
+        max-width: 440px;
+        background: #111111;
+        border: 1px solid #252525;
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 16px 0 8px;
+        color: #e5c77d;
+      }
+      p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #a5a5a5;
+        margin: 0 0 24px;
+      }
+      button {
+        background: #c9a24a;
+        color: #080808;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <svg width="56" height="56" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="512" height="512" rx="96" fill="#181818" />
+        <path d="M170 156L202 104L256 142L310 104L342 156H170Z" fill="#C9A24A" />
+        <rect x="170" y="166" width="172" height="14" rx="4" fill="#E5C77D" />
+        <path d="M178 206H278C316 206 342 228 342 262C342 292 322 312 290 318L346 396H294L244 322H220V396H178V206ZM220 242V288H272C290 288 300 278 300 264C300 250 290 242 272 242H220Z" fill="#FFFFFF" />
+      </svg>
+      <h1>Você está sem conexão</h1>
+      <p>
+        No momento não foi possível conectar aos servidores da Royal Car Manaus.
+        Verifique sua internet e tente novamente para consultar o estoque atualizado e enviar propostas.
+      </p>
+      <button onclick="window.location.reload()">Tentar novamente</button>
+    </main>
+  </body>
+</html>

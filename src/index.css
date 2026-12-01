@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-royal-accent: var(--royal-accent);
+  --color-royal-accent-light: var(--royal-accent-light);
+  --color-royal-bg: var(--royal-bg);
+  --color-royal-surface: var(--royal-surface);
+}
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --royal-accent: #C9A24A;
+    --royal-accent-light: #E5C77D;
+    --royal-bg: #080808;
+    --royal-surface: #111111;
+  }
+
+  html {
+    background-color: var(--royal-bg);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

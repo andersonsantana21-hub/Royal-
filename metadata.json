@@ -1,0 +1,6 @@
+{
+  "name": "Royal Car Manaus",
+  "description": "Plataforma automotiva da Royal Car em Manaus, Amazonas: catálogo de veículos, financiamento ilustrativo, atendimento WhatsApp, assistente Royal IA e gestão administrativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

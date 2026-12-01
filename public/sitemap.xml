@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/estoque</loc><priority>0.9</priority></url>
+  <url><loc>/quem-somos</loc><priority>0.7</priority></url>
+  <url><loc>/servicos</loc><priority>0.8</priority></url>
+  <url><loc>/financiamento</loc><priority>0.8</priority></url>
+  <url><loc>/cadastre-se</loc><priority>0.6</priority></url>
+  <url><loc>/fale-conosco</loc><priority>0.7</priority></url>
+  <url><loc>/privacidade</loc><priority>0.4</priority></url>
+</urlset>

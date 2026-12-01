@@ -1,0 +1,67 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email in [
+            'andersonsantana21@gmail.com',
+            'andercapo0908@gmail.com'
+          ]
+          || firestore.exists(/databases/ai-studio-86de20e9-58e6-4fd5-b45a-380070e1acec/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    match /vehicles/{vehicleId}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource != null
+        && (
+          (request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*'))
+          || (request.resource.size < 50 * 1024 * 1024 && request.resource.contentType.matches('video/.*'))
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /vehicles/{vehicleId}/videos/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource != null
+        && request.resource.size < 50 * 1024 * 1024
+        && request.resource.contentType.matches('video/.*');
+      allow delete: if isAdmin();
+    }
+
+    match /branding/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource != null
+        && (
+          (request.resource.size < 8 * 1024 * 1024 && request.resource.contentType.matches('image/.*'))
+          || (request.resource.size < 50 * 1024 * 1024 && request.resource.contentType.matches('video/.*'))
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /tabs/{tabId}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource != null
+        && (
+          (request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*'))
+          || (request.resource.size < 50 * 1024 * 1024 && request.resource.contentType.matches('video/.*'))
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

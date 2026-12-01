@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Public catalog vehicle listing for Royal Car Manaus.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "version": { "type": "string", "maxLength": 100 },
+        "bodyType": {
+          "type": "string",
+          "enum": ["SUV", "Sedan", "Picape", "Hatch", "Esportivo", "Utilitario"]
+        },
+        "yearFab": { "type": "integer" },
+        "yearModel": { "type": "integer" },
+        "mileage": { "type": "number" },
+        "engine": { "type": "string", "maxLength": 60 },
+        "power": { "type": "string", "maxLength": 40 },
+        "transmission": {
+          "type": "string",
+          "enum": ["Automático", "CVT", "Manual", "Automatizado"]
+        },
+        "fuel": {
+          "type": "string",
+          "enum": ["Flex", "Gasolina", "Diesel", "Híbrido", "Elétrico"]
+        },
+        "color": { "type": "string", "maxLength": 40 },
+        "doors": { "type": "integer" },
+        "optionals": { "type": "array" },
+        "description": { "type": "string", "maxLength": 3000 },
+        "additionalInfo": { "type": "string", "maxLength": 1500 },
+        "negotiationTerms": { "type": "string", "maxLength": 500 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "isPromo": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "internalCode": { "type": "string", "maxLength": 40 },
+        "status": {
+          "type": "string",
+          "enum": ["disponivel", "reservado", "vendido", "rascunho"]
+        },
+        "photos": { "type": "array" },
+        "videos": { "type": "array" },
+        "mainPhotoIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brand",
+        "model",
+        "yearFab",
+        "yearModel",
+        "mileage",
+        "transmission",
+        "fuel",
+        "color",
+        "price",
+        "status",
+        "photos",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VehiclePrivate": {
+      "title": "VehiclePrivate",
+      "description": "Admin-only private metadata such as vehicle license plate.",
+      "type": "object",
+      "properties": {
+        "plate": { "type": "string", "maxLength": 15 },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["plate", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and LGPD consent metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 4 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "lgpdConsent": { "type": "boolean" },
+        "lgpdPurpose": { "type": "string", "maxLength": 200 },
+        "lgpdConsentAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "lgpdConsent", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "active", "createdAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Commercial proposal, financing request, or contact lead.",
+      "type": "object",
+      "properties": {
+        "protocol": { "type": "string", "maxLength": 30, "pattern": "^RC-[0-9]{6}-[A-Z0-9]{4}$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": {
+          "type": "string",
+          "enum": ["proposta_veiculo", "financiamento", "venda_repasse", "contato", "servico"]
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 4 },
+        "vehicleId": { "type": "string", "maxLength": 128 },
+        "vehicleTitle": { "type": "string", "maxLength": 180 },
+        "vehiclePrice": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "downPayment": { "type": "number" },
+        "desiredInstallment": { "type": "number" },
+        "desiredTermMonths": { "type": "integer" },
+        "profession": { "type": "string", "maxLength": 80 },
+        "monthlyIncome": { "type": "number" },
+        "employmentTime": { "type": "string", "maxLength": 60 },
+        "bestContactTime": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "origin": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "novo_lead",
+            "aguardando_contato",
+            "em_atendimento",
+            "proposta_enviada",
+            "em_negociacao",
+            "venda_concluida",
+            "nao_concretizado"
+          ]
+        },
+        "assignedTo": { "type": "string", "maxLength": 100 },
+        "internalNotes": { "type": "string", "maxLength": 1500 },
+        "lgpdConsent": { "type": "boolean" },
+        "lgpdPurpose": { "type": "string", "maxLength": 200 },
+        "lgpdConsentAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "name",
+        "email",
+        "phone",
+        "origin",
+        "status",
+        "lgpdConsent",
+        "lgpdConsentAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM commercial customer record managed by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 4 },
+        "origin": { "type": "string", "maxLength": 80 },
+        "interests": { "type": "array" },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "lastLeadProtocol": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Editable automotive service offered by Royal Car Manaus.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "iconName": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "advantages": { "type": "array" },
+        "whatsappTemplate": { "type": "string", "maxLength": 500 },
+        "order": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "advantages", "order", "active", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Publicly readable dealership settings editable by administrators.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 100 },
+        "instagram": { "type": "string", "maxLength": 60 },
+        "city": { "type": "string", "maxLength": 60 },
+        "state": { "type": "string", "maxLength": 4 },
+        "address": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "businessHours": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "heroVideoUrl": { "type": "string", "maxLength": 1000 },
+        "aboutImageUrl": { "type": "string", "maxLength": 1000 },
+        "heroBadge": { "type": "string", "maxLength": 160 },
+        "heroTitle": { "type": "string", "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroPrimaryCta": { "type": "string", "maxLength": 80 },
+        "heroSecondaryCta": { "type": "string", "maxLength": 80 },
+        "featuredBadge": { "type": "string", "maxLength": 100 },
+        "featuredTitle": { "type": "string", "maxLength": 140 },
+        "aboutHeroTitle": { "type": "string", "maxLength": 200 },
+        "aboutHistory": { "type": "string", "maxLength": 4000 },
+        "aboutMission": { "type": "string", "maxLength": 1500 },
+        "aboutVision": { "type": "string", "maxLength": 1500 },
+        "aboutValues": { "type": "string", "maxLength": 2000 },
+        "aboutCommitment": { "type": "string", "maxLength": 2000 },
+        "commercialInfo": { "type": "string", "maxLength": 2000 },
+        "privacyPolicy": { "type": "string", "maxLength": 8000 },
+        "finalCtaTitle": { "type": "string", "maxLength": 200 },
+        "finalCtaSubtitle": { "type": "string", "maxLength": 400 },
+        "footerTagline": { "type": "string", "maxLength": 300 },
+        "panelAccentColor": { "type": "string", "maxLength": 10, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "panelAccentLightColor": { "type": "string", "maxLength": 10, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "panelBgColor": { "type": "string", "maxLength": 10, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "panelSurfaceColor": { "type": "string", "maxLength": 10, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "instagram", "city", "state", "updatedAt"]
+    },
+    "CustomTab": {
+      "title": "CustomTab",
+      "description": "Dynamic custom website tab/page managed by administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "content": { "type": "string", "maxLength": 10000 },
+        "photos": { "type": "array" },
+        "videos": { "type": "array" },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "ctaUrl": { "type": "string", "maxLength": 500 },
+        "showInMenu": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "showInMenu", "order", "active", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Authorized customer testimonial.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 60 },
+        "vehiclePurchased": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "quote", "approved", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User-saved favorite vehicle reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleTitle": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "vehicleId", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Authorized AI assistant conversation record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messages": { "type": "array" },
+        "consentGranted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "messages", "consentGranted", "createdAt", "updatedAt"]
+    },
+    "AdminFcmToken": {
+      "title": "AdminFcmToken",
+      "description": "Firebase Cloud Messaging device push token registered by an authorized admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "token": { "type": "string", "minLength": 10, "maxLength": 512 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "token", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Publicly readable only when status == 'disponivel'; full access for admins."
+    },
+    "/vehicles/{vehicleId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/VehiclePrivate" },
+      "description": "Private vehicle metadata such as license plate, restricted to admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile & PII isolated to owner and admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role documents."
+    },
+    "/admin_tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/AdminFcmToken" },
+      "description": "FCM push tokens belonging to verified admins."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Commercial leads; write-only for public visitors, readable by owning user or admin."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "CRM customer records restricted exclusively to admins."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Public dealership services configurable by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store settings configurable by admins."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Authorized customer testimonials."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Customer saved favorite vehicles."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Authorized Royal IA conversation transcripts."
+    },
+    "/custom_tabs/{tabId}": {
+      "schema": { "$ref": "#/entities/CustomTab" },
+      "description": "Dynamic custom tabs and informational pages managed by admins."
+    }
+  }
+}
